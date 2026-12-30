@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monk Spore</title>
+<meta name="description" content="Monk Spore is a gory 18+ horror game for Meta Quest. One player is the monster, everybody else hides. Up to 15 players.">
+<meta name="rating" content="mature">
+<meta property="og:title" content="Monk Spore">
+<meta property="og:description" content="A gory 18+ horror game for Meta Quest. One of you is the monster.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Monk VCR"; src: url(MonkVCR.ttf); font-display: swap; }
+  /* The game's own colours: near black rooms, dirty tape, red lamps, yellow warning paint. One dark look in every theme. */
+  :root { color-scheme: dark; --black: #080605; --wall: #15120e; --metal: #211c17; --edge: #453a2f; --text: #e9e0cf; --dim: #b3a690; --tape: #d3c094; --tape-ink: #1d160d; --red: #a81710; --lamp: #ff5a3c; --paint: #d9a71c; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--black); color: var(--text); font: 400 clamp(17px, .4vw + 15px, 20px)/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  p { margin: 0 0 12px; max-width: 64ch; }
+  a { color: inherit; text-underline-offset: 3px; }
+  h1, h2, h3, .btn, nav, .code, dt { font-family: "Monk VCR", ui-monospace, Consolas, monospace; font-weight: 400; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--paint); outline-offset: 4px; }
+  .in { width: min(100% - 32px, 1180px); margin-inline: auto; }
+  section { padding-block: clamp(44px, 6vw, 84px); }
+  .wall { background: var(--wall); }
+
+  /* A strip of torn tape with writing on it, like the boards in the game */
+  .tape { display: inline-block; margin: 0 0 26px; padding: .32em .8em .3em; background: linear-gradient(178deg, #dccb9f, #c2ad7c); color: var(--tape-ink); line-height: 1.1; transform: rotate(-1.2deg);
+    clip-path: polygon(0 8%, 1% 30%, 0 48%, 1.2% 70%, .3% 100%, 99% 97%, 100% 76%, 98.8% 55%, 100% 33%, 99.2% 0); }
+  h2.tape { font-size: clamp(1.45rem, 4.4vw, 2.2rem); }
+  h3 { margin: 0 0 6px; font-size: 1.2em; line-height: 1.2; }
+
+  .hero { position: relative; padding-block: 0; overflow: hidden; }
+  .hero .in { position: relative; display: grid; align-content: center; min-height: min(86vh, 780px); padding-block: 40px; }
+  .hero img { position: absolute; right: max(-60px, calc(50vw - 720px)); bottom: 0; width: min(64%, 900px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+  .hero .words { position: relative; width: min(100%, 520px); }
+  h1.tape { font-size: clamp(2.7rem, 8.4vw, 5rem); margin-bottom: 22px; white-space: nowrap; }
+  .hero p { font-size: 1.15em; max-width: 34ch; }
+  .small { color: var(--dim); font-size: .92em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 72px; padding: 14px 30px; border: 2px solid #d4412c; border-radius: 4px; background: linear-gradient(180deg, #bd2115, #86100a); color: #fff6ea; font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.15; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: linear-gradient(180deg, #d62a1b, #99140c); }
+  .btn[aria-disabled=true] { background: var(--metal); border-color: var(--edge); color: var(--dim); cursor: not-allowed; }
+  .hero .btn { margin: 12px 0 16px; }
+
+  .stripe { height: 14px; background: repeating-linear-gradient(-55deg, var(--paint) 0 22px, #17130d 22px 44px); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-block: 0; padding-block: 26px; }
+  .facts dt { color: var(--dim); font-size: .82em; } .facts dd { margin: 2px 0 0; font-weight: 700; font-size: 1.2em; } .facts small { display: block; color: var(--dim); font-weight: 400; font-size: .76em; }
+
+  .monsters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: 0; padding: 0; list-style: none; }
+  .monsters img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
+  .monsters h3 { color: var(--lamp); } .monsters p, .modes p { margin: 0; font-size: .97em; }
+
+  .modes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 24px; }
+  .modes article { grid-column: span 2; } .modes article.big { grid-column: span 3; }
+  .modes img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 14px; border: 3px solid var(--edge); }
+
+  .two { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 0 0 18px 54px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: -3px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--tape); color: var(--tape-ink); font: 400 1.05em/1 "Monk VCR", monospace; transform: rotate(-3deg); }
+  .plate { background: var(--metal); border: 2px solid var(--edge); padding: 24px; }
+  .plate ol li { padding-bottom: 12px; } .plate p:last-child { margin: 0; }
+  .ui { font-weight: 700; color: #fff; }
+  .code { display: block; margin: 0 0 20px; padding: 26px 18px; background: #0b0302; border: 2px solid var(--edge); color: var(--lamp); text-align: center; font-size: clamp(1.4rem, 5vw, 2.2rem); line-height: 1.3; }
+  .code small { display: block; font-size: .5em; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; } th, td { padding: 12px 14px 12px 0; border-top: 1px solid var(--edge); text-align: left; vertical-align: top; } thead th { border: 0; color: var(--dim); font-weight: 600; } tbody th { font-weight: 700; color: #fff; width: 22%; }
+  footer { padding: 34px 0 48px; color: var(--dim); font-size: .92em; }
+
+  dialog { width: min(100% - 32px, 480px); padding: 30px 26px; border: 3px solid var(--edge); background: var(--wall); color: var(--text); text-align: center; }
+  dialog::backdrop { background: rgba(3, 2, 2, .93); }
+  dialog .btn { width: 100%; min-height: 60px; } dialog a { display: inline-block; margin-top: 10px; padding: 12px; color: var(--dim); }
+  dialog p { margin-inline: auto; }
+
+  @media (max-width: 1000px) { .monsters { grid-template-columns: repeat(6, 1fr); } .monsters li { grid-column: span 2; } .monsters li:nth-child(n+4) { grid-column: span 3; } .monsters li:nth-child(n+4) img { aspect-ratio: 3/2; } }
+  @media (max-width: 760px) {
+    .hero .in { min-height: 0; padding-block: 0 34px; } .hero img { position: static; width: calc(100% + 32px); max-width: none; margin: 0 -16px -34px; aspect-ratio: 5/4; object-fit: cover; }
+    .hero .words { width: 100%; } .hero .btn { width: 100%; }
+    .facts { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; }
+    .modes article, .modes article.big { grid-column: span 6; }
+  }
+  @media (max-width: 520px) { .monsters li, .monsters li:nth-child(n+4) { grid-column: span 6; display: grid; grid-template-columns: 42% 1fr; gap: 16px; align-items: center; } .monsters li img, .monsters li:nth-child(n+4) img { aspect-ratio: 1; margin: 0; }
+    thead { display: none; } tr { display: block; padding: 12px 0; border-top: 1px solid var(--edge); } tbody th, td { display: block; width: auto; padding: 2px 0; border: 0; } td::before { content: attr(data-l) ": "; color: var(--dim); } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <img src="img/hero.webp" width="1500" height="1125" alt="The Basic monster: a grey ape with white eyes and a mouth far too full of teeth">
+    <div class="words">
+      <h1 class="tape">MONK SPORE</h1>
+      <p>One of you is the monster. Everybody else runs, hides, or gets pulled apart.</p>
+      <a class="btn" id="download" data-href="https://github.com/Dummonk1403/monk-spore/releases/download/v0.2/MonkSpore-0.2.apk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.8"/></svg><span>Download for Quest</span></a>
+      <p class="small" id="pending">The download is not up yet. Come back soon.</p>
+      <p class="small">18+ only: blood and gore everywhere. This is a test version, so expect bugs. <a href="#install">How to install it</a></p>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+<div class="wall">
+  <dl class="facts in">
+    <div><dt>VERSION</dt><dd>0.2<small>December 29, 2026</small></dd></div>
+    <div><dt>DOWNLOAD</dt><dd>134.7 MB<small>MonkSpore-0.2.apk</small></dd></div>
+    <div><dt>HEADSET</dt><dd>Meta Quest 3<small>others not tested yet</small></dd></div>
+    <div><dt>PLAYERS</dt><dd>Up to 15<small>needs internet</small></dd></div>
+  </dl>
+</div>
+
+<main>
+<section id="monsters"><div class="in">
+  <h2 class="tape">FIVE MONSTERS</h2>
+  <ul class="monsters">
+    <li><img src="img/basic.webp" width="800" height="800" loading="lazy" alt="Basic"><div><h3>BASIC</h3><p>Long arms, too many teeth. Grabs you and rips.</p></div></li>
+    <li><img src="img/sledge.webp" width="800" height="800" loading="lazy" alt="Sledge, with a riveted iron mask, chains and spikes"><div><h3>SLEDGE</h3><p>Spikes and iron. Squeezes you until you pop.</p></div></li>
+    <li><img src="img/slicer.webp" width="800" height="800" loading="lazy" alt="Slicer, with a stitched sack over the head"><div><h3>SLICER</h3><p>Throws a butcher knife that bends towards you.</p></div></li>
+    <li><img src="img/spike.webp" width="800" height="800" loading="lazy" alt="Spike, with bone spikes growing out of the skull"><div><h3>SPIKE</h3><p>Hangs you on a bone blade, then takes you apart.</p></div></li>
+    <li><img src="img/chainsaw.webp" width="800" height="800" loading="lazy" alt="Chainsaw, covered in blood"><div><h3>CHAINSAW</h3><p>The only one with legs. It runs, and it screams.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="wall" id="modes"><div class="in">
+  <h2 class="tape">SIX WAYS TO DIE</h2>
+  <div class="modes">
+    <article class="big"><img src="img/hunt.webp" width="1200" height="750" loading="lazy" alt="A survivor pulling the cord of a generator"><h3>BE THE MONSTER</h3><p>15 players, one monster, 4 minutes, two maps. Rip the cords on the four generators and the round gets shorter.</p></article>
+    <article class="big"><img src="img/ocean.webp" width="1200" height="750" loading="lazy" alt="A player on a wooden platform in a dark ocean"><h3>DON'T SPLASH</h3><p>An endless ocean. The platform under you is breaking, and something in the water is hungry.</p></article>
+    <article><img src="img/pvp.webp" width="1200" height="750" loading="lazy" alt="A big round concrete platform in the ocean with barrels on it"><h3>PVP</h3><p>Throw explosive barrels on a rig that falls apart, or vote for bomb tag.</p></article>
+    <article><img src="img/roulette.webp" width="1200" height="750" loading="lazy" alt="Players on chairs around a table under a red lamp"><h3>ROULETTE</h3><p>One table, one gun, and you are stuck in your chair until it is over.</p></article>
+    <article><img src="img/horror.webp" width="1200" height="750" loading="lazy" alt="A player digging red crystals out of a rock"><h3>HORROR</h3><p>Dig crystals in the dark. Something hears you. Also works alone.</p></article>
+  </div>
+  <p style="margin:30px 0 0"><strong>And the Sandbox:</strong> everybody can try every monster there, with survivors to chase.</p>
+</div></section>
+
+<section id="install"><div class="in">
+  <h2 class="tape">INSTALL IT ON YOUR QUEST</h2>
+  <div class="two">
+    <ol>
+      <li>Open this page in the <span class="ui">Meta Quest Browser</span> on your headset.</li>
+      <li>Press <span class="ui">Download for Quest</span>.</li>
+      <li>Open the headset's <span class="ui">Files</span> app and find <span class="ui">MonkSpore-0.2.apk</span> under Downloads.</li>
+      <li>Open the file's <span class="ui">⋯</span> menu, then <span class="ui">Open With</span>, then <span class="ui">Package Installer</span>.</li>
+      <li>Press <span class="ui">Install</span>.</li>
+      <li>In your <span class="ui">Library</span>, switch the filter to <span class="ui">Unknown Sources</span> and start Monk Spore.</li>
+    </ol>
+    <div class="plate">
+      <h3>NO PACKAGE INSTALLER?</h3>
+      <p>Your headset needs Developer Mode. You turn it on once, from your phone:</p>
+      <ol>
+        <li>Make a free developer organization at developers.meta.com.</li>
+        <li>In the Meta Horizon app: <span class="ui">Devices</span>, your headset, <span class="ui">Headset settings</span>, <span class="ui">Developer Mode</span>.</li>
+        <li>Restart the headset and try again.</li>
+      </ol>
+      <p class="small">If it will not install over an older Monk Spore, delete the old one first. That can erase XP and settings saved on the headset.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wall" id="friends"><div class="in">
+  <h2 class="tape">PLAY WITH FRIENDS</h2>
+  <div class="two">
+    <div>
+      <p>The game puts you in a public lobby by itself. For a private room, press PRIVATE CODE at the start and type any word. Friends who type the same word land in the same room.</p>
+      <p>Press PLAY on a hologram to go to that mode. Friends with the same code who press the same mode meet you there.</p>
+      <p>Everybody needs the same version of the game. There is voice chat, so players near you can hear your microphone.</p>
+    </div>
+    <div class="code">BANANA<small>type the same word as your friends</small></div>
+  </div>
+</div></section>
+
+<section id="buttons"><div class="in">
+  <h2 class="tape">BUTTONS</h2>
+  <p>You walk by pushing off the ground with your hands.</p>
+  <table>
+    <thead><tr><th scope="col">Button</th><th scope="col">Survivor</th><th scope="col">Monster</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Grip</th><td data-l="Survivor">Grab, hold</td><td data-l="Monster">Grab and rip</td></tr>
+      <tr><th scope="row">Trigger</th><td data-l="Survivor">Press a button you point at</td><td data-l="Monster">Same. Spike: rip the next part off</td></tr>
+      <tr><th scope="row">A</th><td data-l="Survivor">When you are dead: watch the next player</td><td data-l="Monster">Roar: see every survivor. Chainsaw: jump</td></tr>
+      <tr><th scope="row">X</th><td data-l="Survivor">Flashlight</td><td data-l="Monster">Chainsaw: crouch</td></tr>
+      <tr><th scope="row">Y</th><td data-l="Survivor">Menu</td><td data-l="Monster">Menu</td></tr>
+      <tr><th scope="row">Right stick</th><td data-l="Survivor">Turn</td><td data-l="Monster">Turn. Chainsaw: press it in to scream</td></tr>
+    </tbody>
+  </table>
+</div></section>
+</main>
+<div class="stripe"></div>
+<footer class="in"><p>Monk Spore is a test version, installed outside the Meta Horizon Store. For adults only. Uses Photon.</p></footer>
+
+<dialog id="age" aria-labelledby="age-t">
+  <h2 class="tape" id="age-t">18+ ONLY</h2>
+  <p>Monk Spore is a horror game with a lot of blood and gore.</p>
+  <button class="btn" id="yes">I am 18 or older</button>
+  <a href="https://www.google.com/">Leave</a>
+</dialog>
+<script>
+{
+  const age = document.getElementById("age"), key = "monkspore-18"; let ok = false;
+  try { ok = localStorage.getItem(key) === "1"; } catch { }
+  age.addEventListener("cancel", e => e.preventDefault()); // Escape is not an answer
+  document.getElementById("yes").addEventListener("click", () => { try { localStorage.setItem(key, "1"); } catch { } age.close(); });
+  if (!ok) age.showModal();
+
+  // The button works only when data-href holds a real link.
+  const b = document.getElementById("download"), url = b.dataset.href;
+  if (url.startsWith("https://")) { b.href = url; document.getElementById("pending").remove(); } else b.setAttribute("aria-disabled", "true");
+}
+</script>
+</body>
+</html>
