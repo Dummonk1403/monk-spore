@@ -50,12 +50,11 @@
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-block: 0; padding-block: 26px; }
   .facts dt { color: var(--dim); font-size: .82em; } .facts dd { margin: 2px 0 0; font-weight: 700; font-size: 1.2em; } .facts small { display: block; color: var(--dim); font-weight: 400; font-size: .76em; }
 
-  .monsters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: 0; padding: 0; list-style: none; }
+  .monsters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; margin: 0; padding: 0; list-style: none; }
   .monsters img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
   .monsters h3 { color: var(--lamp); } .monsters p, .modes p { margin: 0; font-size: .97em; }
 
-  .modes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 24px; }
-  .modes article { grid-column: span 2; } .modes article.big { grid-column: span 3; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 24px; }
   .modes img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 14px; border: 3px solid var(--edge); }
 
   .two { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -75,14 +74,13 @@
   dialog .btn { width: 100%; min-height: 60px; } dialog a { display: inline-block; margin-top: 10px; padding: 12px; color: var(--dim); }
   dialog p { margin-inline: auto; }
 
-  @media (max-width: 1000px) { .monsters { grid-template-columns: repeat(6, 1fr); } .monsters li { grid-column: span 2; } .monsters li:nth-child(n+4) { grid-column: span 3; } .monsters li:nth-child(n+4) img { aspect-ratio: 3/2; } }
   @media (max-width: 760px) {
     .hero .in { min-height: 0; padding-block: 0 34px; } .hero img { position: static; width: calc(100% + 32px); max-width: none; margin: 0 -16px -34px; aspect-ratio: 5/4; object-fit: cover; }
     .hero .words { width: 100%; } .hero .btn { width: 100%; }
     .facts { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; }
-    .modes article, .modes article.big { grid-column: span 6; }
+    .modes { grid-template-columns: 1fr; }
   }
-  @media (max-width: 520px) { .monsters li, .monsters li:nth-child(n+4) { grid-column: span 6; display: grid; grid-template-columns: 42% 1fr; gap: 16px; align-items: center; } .monsters li img, .monsters li:nth-child(n+4) img { aspect-ratio: 1; margin: 0; }
+  @media (max-width: 520px) { .monsters { grid-template-columns: 1fr; gap: 22px; } .monsters li { display: grid; grid-template-columns: 42% 1fr; gap: 16px; align-items: center; } .monsters li img { margin: 0; }
     thead { display: none; } tr { display: block; padding: 12px 0; border-top: 1px solid var(--edge); } tbody th, td { display: block; width: auto; padding: 2px 0; border: 0; } td::before { content: attr(data-l) ": "; color: var(--dim); } }
 </style>
 </head>
@@ -93,7 +91,7 @@
     <div class="words">
       <h1 class="tape">MONK SPORE</h1>
       <p>One of you is the monster. Everybody else runs, hides, or gets pulled apart.</p>
-      <a class="btn" id="download" data-href="https://github.com/Dummonk1403/monk-spore/releases/download/v0.2/MonkSpore-0.2.apk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.8"/></svg><span>Download for Quest</span></a>
+      <a class="btn" id="download" data-href="https://github.com/Dummonk1403/monk-spore/releases/download/v0.3/MonkSpore-0.3.apk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.8"/></svg><span>Download for Quest</span></a>
       <p class="small" id="pending">The download is not up yet. Come back soon.</p>
       <p class="small">18+ only: blood and gore everywhere. This is a test version, so expect bugs. <a href="#install">How to install it</a></p>
     </div>
@@ -102,8 +100,8 @@
 <div class="stripe"></div>
 <div class="wall">
   <dl class="facts in">
-    <div><dt>VERSION</dt><dd>0.2<small>December 29, 2026</small></dd></div>
-    <div><dt>DOWNLOAD</dt><dd>134.7 MB<small>MonkSpore-0.2.apk</small></dd></div>
+    <div><dt>VERSION</dt><dd>0.3<small>December 30, 2026</small></dd></div>
+    <div><dt>DOWNLOAD</dt><dd>141.8 MB<small>MonkSpore-0.3.apk</small></dd></div>
     <div><dt>HEADSET</dt><dd>Meta Quest 3<small>others not tested yet</small></dd></div>
     <div><dt>PLAYERS</dt><dd>Up to 15<small>needs internet</small></dd></div>
   </dl>
@@ -111,35 +109,48 @@
 
 <main>
 <section id="monsters"><div class="in">
-  <h2 class="tape">FIVE MONSTERS</h2>
+  <h2 class="tape">SIX MONSTERS</h2>
   <ul class="monsters">
     <li><img src="img/basic.webp" width="800" height="800" loading="lazy" alt="Basic"><div><h3>BASIC</h3><p>Long arms, too many teeth. Grabs you and rips.</p></div></li>
-    <li><img src="img/sledge.webp" width="800" height="800" loading="lazy" alt="Sledge, with a riveted iron mask, chains and spikes"><div><h3>SLEDGE</h3><p>Spikes and iron. Squeezes you until you pop.</p></div></li>
+    <li><img src="img/sledge.webp" width="800" height="800" loading="lazy" alt="Sledge, a miner with a yellow helmet and a black gas mask"><div><h3>SLEDGE</h3><p>You hear the metal boots first. Squeezes you until you pop.</p></div></li>
     <li><img src="img/slicer.webp" width="800" height="800" loading="lazy" alt="Slicer, with a stitched sack over the head"><div><h3>SLICER</h3><p>Throws a butcher knife that bends towards you.</p></div></li>
     <li><img src="img/spike.webp" width="800" height="800" loading="lazy" alt="Spike, with bone spikes growing out of the skull"><div><h3>SPIKE</h3><p>Hangs you on a bone blade, then takes you apart.</p></div></li>
+    <li><img src="img/screech.webp" width="800" height="800" loading="lazy" alt="Screech, blindfolded, with ear defenders and a mouth torn wide open"><div><h3>SCREECH</h3><p>One yell and everybody near it falls over limp for 5 seconds.</p></div></li>
     <li><img src="img/chainsaw.webp" width="800" height="800" loading="lazy" alt="Chainsaw, covered in blood"><div><h3>CHAINSAW</h3><p>The only one with legs. It runs, and it screams.</p></div></li>
   </ul>
 </div></section>
 
 <section class="wall" id="modes"><div class="in">
-  <h2 class="tape">SIX WAYS TO DIE</h2>
+  <h2 class="tape">SEVEN WAYS TO DIE</h2>
   <div class="modes">
-    <article class="big"><img src="img/hunt.webp" width="1200" height="750" loading="lazy" alt="A survivor pulling the cord of a generator"><h3>BE THE MONSTER</h3><p>15 players, one monster, 4 minutes, two maps. Rip the cords on the four generators and the round gets shorter.</p></article>
-    <article class="big"><img src="img/ocean.webp" width="1200" height="750" loading="lazy" alt="A player on a wooden platform in a dark ocean"><h3>DON'T SPLASH</h3><p>An endless ocean. The platform under you is breaking, and something in the water is hungry.</p></article>
-    <article><img src="img/pvp.webp" width="1200" height="750" loading="lazy" alt="A big round concrete platform in the ocean with barrels on it"><h3>PVP</h3><p>Throw explosive barrels on a rig that falls apart, or vote for bomb tag.</p></article>
+    <article><img src="img/hunt.webp" width="1200" height="750" loading="lazy" alt="A survivor pulling the cord of a generator"><h3>BE THE MONSTER</h3><p>15 players, one monster, 4 minutes, two maps. Rip the cords on the four generators and the round gets shorter.</p></article>
+    <article><img src="img/ocean.webp" width="1200" height="750" loading="lazy" alt="A player on a wooden platform in a dark ocean"><h3>DON'T SPLASH</h3><p>An endless ocean. The platform under you is breaking, and something in the water is hungry.</p></article>
+    <article><img src="img/pvp.webp" width="1200" height="750" loading="lazy" alt="A big round concrete platform in the ocean with barrels on it"><h3>PVP</h3><p>Throw explosive barrels on a rig that falls apart, or vote for bomb tag or a gun fight with rifles and grenades.</p></article>
+    <article><img src="img/bedwars.webp" width="1200" height="750" loading="lazy" alt="A player swinging a pickaxe at a red bed on a wooden island in the sea"><h3>BEDWARS</h3><p>You get iron every second. Buy wool, build a bridge, and break the other beds with your pickaxe.</p></article>
     <article><img src="img/roulette.webp" width="1200" height="750" loading="lazy" alt="Players on chairs around a table under a red lamp"><h3>ROULETTE</h3><p>One table, one gun, and you are stuck in your chair until it is over.</p></article>
     <article><img src="img/horror.webp" width="1200" height="750" loading="lazy" alt="A player digging red crystals out of a rock"><h3>HORROR</h3><p>Dig crystals in the dark. Something hears you. Also works alone.</p></article>
   </div>
-  <p style="margin:30px 0 0"><strong>And the Sandbox:</strong> everybody can try every monster there, with survivors to chase.</p>
+  <p style="margin:30px 0 0"><strong>And the Sandbox:</strong> everybody can try every monster there, with up to 12 survivors to chase.</p>
 </div></section>
 
-<section id="install"><div class="in">
+<section id="lobby"><div class="in">
+  <h2 class="tape">THE LOBBY HAS A CAT</h2>
+  <div class="two">
+    <img src="img/cat.webp" width="1200" height="750" loading="lazy" alt="An orange striped cat in the lobby, chin up, being petted">
+    <div>
+      <p>You can pet it. It purrs.</p>
+      <p>Win gold in the rounds and spend it on hats. Look for your name on the BEST PLAYERS board, or watch a round that is already running.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wall" id="install"><div class="in">
   <h2 class="tape">INSTALL IT ON YOUR QUEST</h2>
   <div class="two">
     <ol>
       <li>Open this page in the <span class="ui">Meta Quest Browser</span> on your headset.</li>
       <li>Press <span class="ui">Download for Quest</span>.</li>
-      <li>Open the headset's <span class="ui">Files</span> app and find <span class="ui">MonkSpore-0.2.apk</span> under Downloads.</li>
+      <li>Open the headset's <span class="ui">Files</span> app and find <span class="ui">MonkSpore-0.3.apk</span> under Downloads.</li>
       <li>Open the file's <span class="ui">⋯</span> menu, then <span class="ui">Open With</span>, then <span class="ui">Package Installer</span>.</li>
       <li>Press <span class="ui">Install</span>.</li>
       <li>In your <span class="ui">Library</span>, switch the filter to <span class="ui">Unknown Sources</span> and start Monk Spore.</li>
@@ -157,7 +168,7 @@
   </div>
 </div></section>
 
-<section class="wall" id="friends"><div class="in">
+<section id="friends"><div class="in">
   <h2 class="tape">PLAY WITH FRIENDS</h2>
   <div class="two">
     <div>
@@ -169,15 +180,16 @@
   </div>
 </div></section>
 
-<section id="buttons"><div class="in">
+<section class="wall" id="buttons"><div class="in">
   <h2 class="tape">BUTTONS</h2>
   <p>You walk by pushing off the ground with your hands.</p>
   <table>
     <thead><tr><th scope="col">Button</th><th scope="col">Survivor</th><th scope="col">Monster</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Grip</th><td data-l="Survivor">Grab, hold</td><td data-l="Monster">Grab and rip</td></tr>
-      <tr><th scope="row">Trigger</th><td data-l="Survivor">Press a button you point at</td><td data-l="Monster">Same. Spike: rip the next part off</td></tr>
-      <tr><th scope="row">A</th><td data-l="Survivor">When you are dead: watch the next player</td><td data-l="Monster">Roar: see every survivor. Chainsaw: jump</td></tr>
+      <tr><th scope="row">Grip</th><td data-l="Survivor">Grab, hold</td><td data-l="Monster">Grab and rip. Spike: stab</td></tr>
+      <tr><th scope="row">Trigger</th><td data-l="Survivor">Press a button you point at</td><td data-l="Monster">Same. Spike: pull the hand out, with the guts</td></tr>
+      <tr><th scope="row">A</th><td data-l="Survivor">When you are dead: watch the next player. Gun fight: reload</td><td data-l="Monster">Roar: see every survivor. Chainsaw: jump</td></tr>
+      <tr><th scope="row">B</th><td data-l="Survivor">Bedwars: buy 4 wool for 5 iron</td><td data-l="Monster">Shapeshifter mode: change shape</td></tr>
       <tr><th scope="row">X</th><td data-l="Survivor">Flashlight</td><td data-l="Monster">Chainsaw: crouch</td></tr>
       <tr><th scope="row">Y</th><td data-l="Survivor">Menu</td><td data-l="Monster">Menu</td></tr>
       <tr><th scope="row">Right stick</th><td data-l="Survivor">Turn</td><td data-l="Monster">Turn. Chainsaw: press it in to scream</td></tr>
@@ -186,7 +198,7 @@
 </div></section>
 </main>
 <div class="stripe"></div>
-<footer class="in"><p>Monk Spore is a test version, installed outside the Meta Horizon Store. For adults only. Uses Photon.</p></footer>
+<footer class="in"><p>Monk Spore is a test version, installed outside the Meta Horizon Store. For adults only. Uses Photon. Cat sounds by Kerzoven and IgnasD (CC0).</p></footer>
 
 <dialog id="age" aria-labelledby="age-t">
   <h2 class="tape" id="age-t">18+ ONLY</h2>
