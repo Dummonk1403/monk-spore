@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monk Spore: privacy</title>
+<meta name="description" content="What Monk Spore, its LIV camera and this website send, and to whom.">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Monk VCR"; src: url(MonkVCR.ttf); font-display: swap; }
+  /* The game's own colours: near black rooms, dirty tape, red lamps, yellow warning paint. One dark look in every theme. */
+  :root { color-scheme: dark; --black: #080605; --wall: #15120e; --metal: #211c17; --edge: #453a2f; --text: #e9e0cf; --dim: #b3a690; --tape: #d3c094; --tape-ink: #1d160d; --red: #a81710; --lamp: #ff5a3c; --paint: #d9a71c; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--black); color: var(--text); font: 400 clamp(17px, .4vw + 15px, 20px)/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  p { margin: 0 0 12px; max-width: 64ch; }
+  a { color: inherit; text-underline-offset: 3px; }
+  h1, h2, h3, .btn, nav, .code, dt { font-family: "Monk VCR", ui-monospace, Consolas, monospace; font-weight: 400; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--paint); outline-offset: 4px; }
+  .in { width: min(100% - 32px, 1180px); margin-inline: auto; }
+  section { padding-block: clamp(44px, 6vw, 84px); }
+  .wall { background: var(--wall); }
+
+  /* A strip of torn tape with writing on it, like the boards in the game */
+  .tape { display: inline-block; margin: 0 0 26px; padding: .32em .8em .3em; background: linear-gradient(178deg, #dccb9f, #c2ad7c); color: var(--tape-ink); line-height: 1.1; transform: rotate(-1.2deg);
+    clip-path: polygon(0 8%, 1% 30%, 0 48%, 1.2% 70%, .3% 100%, 99% 97%, 100% 76%, 98.8% 55%, 100% 33%, 99.2% 0); }
+  h2.tape { font-size: clamp(1.45rem, 4.4vw, 2.2rem); }
+  h3 { margin: 0 0 6px; font-size: 1.2em; line-height: 1.2; }
+
+  main { width: min(100% - 32px, 760px); margin-inline: auto; padding-block: 44px 80px; }
+  h1.tape { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+  main h2 { margin: 34px 0 8px; font-size: 1.3rem; color: var(--lamp); }
+  .small { color: var(--dim); font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+<h1 class="tape">PRIVACY</h1>
+<p class="small">Monk Spore, from version 0.77. December 31, 2026</p>
+<p>What the game, its camera and this website send, and to whom. We do not sell anything about you, and the game has no ads.</p>
+
+<h2>Your voice</h2>
+<p>If you allow the microphone, players near you hear you live through Photon (Exit Games). We do not record it or keep it. Without the microphone permission nobody hears you, and you can still play.</p>
+
+<h2>Your name and your progress</h2>
+<p>The game asks Meta for your user name and your Meta account number. Other players see the name, also on the BEST PLAYERS board. XP, gold, what you own and your settings are saved on the headset and at PlayFab (Microsoft), tied to your Meta account number and an ID of your headset, so they come back after you reinstall.</p>
+
+<h2>Playing online</h2>
+<p>Photon carries the rounds between the players: where you are, what you do, your name and your voice. Photon and PlayFab see your internet (IP) address, as every online service does.</p>
+
+<h2>The LIV camera</h2>
+<p>The camera in the game is made by LIV Inc. (USA). Videos and photos stay on your headset, in the album "Monk Spore". The game never uploads them, and we never get them. Your own microphone is not in them, but the voices of players near you can be, so ask before you share.</p>
+<p><strong>LIV's software sends usage statistics to LIV, even if you never open the camera:</strong> the name, version and maker of the game, details about engine, graphics and platform, the model and system version of the headset, errors, and a code for your device made for this game. After a recording it also sends how long it was, its quality and why it stopped. As far as we know, your videos, voice, name and game account are not part of it. LIV sees your IP address and may work out your rough location from it. There is no switch for this in the game. Questions or objections: privacy@liv.tv, and LIV's own text at <a href="https://www.liv.tv/legal/privacy-policy">liv.tv/legal/privacy-policy</a>.</p>
+
+<h2>Unity and Meta</h2>
+<p>Unity, the engine of the game, may get technical information about the device, such as its model and system. What Meta does on your headset is in Meta's own privacy policy.</p>
+
+<h2>This website</h2>
+<p>No cookies, no trackers. Your browser remembers that you pressed "I am 18 or older". The page and the download are hosted by GitHub, and one font comes from Google; both see your IP address.</p>
+
+<h2>Delete it</h2>
+<p>Videos: delete them in the gallery of the headset. Deleting the game removes what it saved on the headset. To have your saved progress deleted, or to ask something, write to us <a href="https://github.com/Dummonk1403/monk-spore/issues">on GitHub</a>. Everybody can read what is written there, so give only your name in the game.</p>
+
+<h2>Age</h2>
+<p>Monk Spore is for adults, 18 and older.</p>
+<p><a href="index.html">Back to Monk Spore</a></p>
+</main>
+</body>
+</html>
